@@ -14,5 +14,5 @@ Welcome to the conda-smithy wiki!
 ## To change python version
 
 1. change version in the `environment.yml`
-2. delete old env if created with `conda env delete -n conda-smithy`
+2. delete old env if created earlier. `conda env delete -n conda-smithy`
 3. run `conda env create -f environment.yml`
