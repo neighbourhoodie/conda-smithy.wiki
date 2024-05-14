@@ -10,3 +10,9 @@ Welcome to the conda-smithy wiki!
 6. `which python` -> should point to a conda env specific python
 7. `python -m pip install .`
 8. run tests with `pytest`
+
+## To change python version
+
+1. change version in the `environment.yml`
+2. delete old env if created with `conda env delete -n conda-smithy`
+3. run `conda env create -f environment.yml`
