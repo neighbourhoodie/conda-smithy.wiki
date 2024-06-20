@@ -16,3 +16,10 @@ Welcome to the conda-smithy wiki!
 1. change version in the `environment.yml`
 2. delete old env if created earlier. `conda env delete -n conda-smithy`
 3. run `conda env create -f environment.yml`
+
+## Troubleshooting tests
+When you get this on the final step running pytest:
+```
+FAILED tests/test_lint_recipe.py::test_lint_no_builds - KeyError: 'GH_TOKEN'
+```
+see this PR: https://github.com/neighbourhoodie/conda-smithy/pull/10
