@@ -38,9 +38,9 @@ flowchart LR
     C{bot-feedstocks}
     D{bot-versions}
     E{bot-prs}
-    F{bot-pypi-mapping}
+  
     G{bot-make-graph}
-    H{bot-make-migrators}
+
     I{bot-update-status-page}
 
     PR_JSON(fa:fa-folder pr_json)
@@ -64,9 +64,12 @@ flowchart LR
     G -- writes --> PR_INFO
     G -- writes --> VERSION_PR_INFO
     G -- writes --> NODE_ATTRS
-  
     E -- writes --> PR_JSON
-
     I -- writes --> STATUS
     E -- triggers --> I
+```
+```mermaid
+flowchart LR
+    F{bot-pypi-mapping}
+    H{bot-make-migrators}
 ```
