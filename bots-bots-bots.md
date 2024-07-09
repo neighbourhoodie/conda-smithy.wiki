@@ -49,8 +49,8 @@ flowchart LR
     VERSION_PR_INFO(fa:fa-folder version_pr_info)
     STATUS(fa:fa-folder status)
 
-    FEEDSTOCKS_JSON[fa:fa-file all_feedstocks_json]
-    GRAPHS_JSON[fa:fa-file graph]
+    FEEDSTOCKS_JSON[fa:fa-file all_feedstocks.json]
+    GRAPHS_JSON[fa:fa-file graph.json]
 
    
     A -- writes --> PR_JSON
