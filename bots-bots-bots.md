@@ -66,7 +66,8 @@ flowchart LR
 ```
 ```mermaid
 flowchart LR
-    F{bot-pypi-mapping}
-    H{bot-make-migrators}
-    D{bot-versions}
+    PYPI{bot-pypi-mapping}
+    MIGRATORS{bot-make-migrators}
+    VERSIONS{bot-versions}
+    RELOCK{bot-relock}
 ```
