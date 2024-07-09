@@ -28,3 +28,38 @@ class bot-prs {
 bot-prs --> update-status-page
 update-status-page: conda-forge-tick make-status-report
 ```
+
+## IO
+
+```mermaid
+flowchart LR
+    A{bot-bot}
+    A --> B{bot-keepalive} --> A
+    C{bot-feedstocks}
+    D{bot-versions}
+    E{bot-prs}
+    F{bot-pypi-mapping}
+    G{bot-make-graph}
+    H{bot-make-migrators}
+    I{bot-update-status-page}
+
+    PR_JSON(fa:fa-folder pr_json)
+    PR_INFO(fa:fa-folder pr_info)
+    NODE_ATTRS(fa:fa-folder node_attrs)
+    VERSION_PR_INFO(fa:fa-folder version_pr_info)
+    FEEDSTOCKS_JSON[fa:fa-file all_feedstocks_json]
+    GRAPHS_JSON[fa:fa-file graph]
+
+   
+    A -- writes --> PR_JSON
+    A -- writes --> PR_INFO
+    A -- writes --> VERSION_PR_INFO
+
+    FEEDSTOCKS_JSON -- reads--> C --writes--> FEEDSTOCKS_JSON
+
+    FEEDSTOCKS_JSON -- reads--> G
+    G -- writes --> GRAPHS_JSON
+    G -- writes --> PR_INFO
+    G -- writes --> VERSION_PR_INFO
+    G -- writes --> NODE_ATTRS
+```
