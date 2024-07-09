@@ -36,11 +36,8 @@ flowchart LR
     A{bot-bot}
     A --> B{bot-keepalive} --> A
     C{bot-feedstocks}
-    D{bot-versions}
     E{bot-prs}
-  
     G{bot-make-graph}
-
     I{bot-update-status-page}
 
     PR_JSON(fa:fa-folder pr_json)
@@ -51,7 +48,6 @@ flowchart LR
 
     FEEDSTOCKS_JSON[fa:fa-file all_feedstocks.json]
     GRAPHS_JSON[fa:fa-file graph.json]
-
    
     A -- writes --> PR_JSON
     A -- writes --> PR_INFO
@@ -72,4 +68,5 @@ flowchart LR
 flowchart LR
     F{bot-pypi-mapping}
     H{bot-make-migrators}
+    D{bot-versions}
 ```
