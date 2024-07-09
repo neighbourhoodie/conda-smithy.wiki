@@ -47,6 +47,8 @@ flowchart LR
     PR_INFO(fa:fa-folder pr_info)
     NODE_ATTRS(fa:fa-folder node_attrs)
     VERSION_PR_INFO(fa:fa-folder version_pr_info)
+    STATUS(fa:fa-folder status)
+
     FEEDSTOCKS_JSON[fa:fa-file all_feedstocks_json]
     GRAPHS_JSON[fa:fa-file graph]
 
@@ -62,4 +64,9 @@ flowchart LR
     G -- writes --> PR_INFO
     G -- writes --> VERSION_PR_INFO
     G -- writes --> NODE_ATTRS
+  
+    E -- writes --> PR_JSON
+
+    I -- writes --> STATUS
+    E -- triggers --> I
 ```
