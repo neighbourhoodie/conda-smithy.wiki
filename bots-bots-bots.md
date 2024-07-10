@@ -27,6 +27,8 @@ flowchart LR
     MIGRATORS -- reads --> BOT
     GRAPH_JSON -- reads --> BOT
 
+    MAKE_MIGRATORS -- writes --> MIGRATORS
+
     FEEDSTOCKS_JSON -- reads--> C --writes--> FEEDSTOCKS_JSON
 
     FEEDSTOCKS_JSON -- reads--> GRAPH
