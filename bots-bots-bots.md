@@ -1,3 +1,53 @@
+## Input / Output
+
+```mermaid
+flowchart LR
+    A{bot-bot}
+    A --> B{bot-keepalive} --> A
+    C{bot-feedstocks}
+    PRS{bot-prs}
+    G{bot-make-graph}
+    I{bot-update-status-page}
+    MIGRATORS{bot-make-migrators}
+
+    PR_JSON(fa:fa-folder pr_json)
+    PR_INFO(fa:fa-folder pr_info)
+    NODE_ATTRS(fa:fa-folder node_attrs)
+    VERSION_PR_INFO(fa:fa-folder version_pr_info)
+    STATUS(fa:fa-folder status)
+
+    FEEDSTOCKS_JSON[fa:fa-file all_feedstocks.json]
+    GRAPHS_JSON[fa:fa-file graph.json]
+   
+    A -- writes --> PR_JSON
+    A -- writes --> PR_INFO
+    A -- writes --> VERSION_PR_INFO
+
+    FEEDSTOCKS_JSON -- reads--> C --writes--> FEEDSTOCKS_JSON
+
+    FEEDSTOCKS_JSON -- reads--> G
+   
+    GRAPHS_JSON -- reads --> PRS -- writes --> PR_JSON
+    GRAPHS_JSON -- reads --> MIGRATORS
+    G -- writes --> GRAPHS_JSON
+    
+
+    G -- writes --> PR_INFO
+    G -- writes --> VERSION_PR_INFO
+    G -- writes --> NODE_ATTRS
+    
+    I -- writes --> STATUS
+    PRS -- triggers --> I
+```
+```mermaid
+flowchart LR
+    PYPI{bot-pypi-mapping}
+    
+    VERSIONS{bot-versions}
+    RELOCK{bot-relock}
+```
+
+## runtime 
 ```mermaid
 classDiagram
 class bot-bot {
@@ -27,50 +77,4 @@ class bot-prs {
 
 bot-prs --> update-status-page
 update-status-page: conda-forge-tick make-status-report
-```
-
-## IO
-
-```mermaid
-flowchart LR
-    A{bot-bot}
-    A --> B{bot-keepalive} --> A
-    C{bot-feedstocks}
-    E{bot-prs}
-    G{bot-make-graph}
-    I{bot-update-status-page}
-
-    PR_JSON(fa:fa-folder pr_json)
-    PR_INFO(fa:fa-folder pr_info)
-    NODE_ATTRS(fa:fa-folder node_attrs)
-    VERSION_PR_INFO(fa:fa-folder version_pr_info)
-    STATUS(fa:fa-folder status)
-
-    FEEDSTOCKS_JSON[fa:fa-file all_feedstocks.json]
-    GRAPHS_JSON[fa:fa-file graph.json]
-   
-    A -- writes --> PR_JSON
-    A -- writes --> PR_INFO
-    A -- writes --> VERSION_PR_INFO
-
-    FEEDSTOCKS_JSON -- reads--> C --writes--> FEEDSTOCKS_JSON
-
-    FEEDSTOCKS_JSON -- reads--> G
-   
-    GRAPHS_JSON -- reads --> E -- writes --> PR_JSON
-    G -- writes --> GRAPHS_JSON
-
-    G -- writes --> PR_INFO
-    G -- writes --> VERSION_PR_INFO
-    G -- writes --> NODE_ATTRS
-    
-    I -- writes --> STATUS
-    E -- triggers --> I
-```
-```mermaid
-flowchart LR
-    PYPI{bot-pypi-mapping}
-    MIGRATORS{bot-make-migrators}
-    VERSIONS{bot-versions}
-    RELOCK{bot-relock}
 ```
