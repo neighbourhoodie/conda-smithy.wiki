@@ -23,6 +23,8 @@ flowchart LR
     BOT -- writes --> PR_JSON
     BOT -- writes --> PR_INFO
     BOT -- writes --> VERSION_PR_INFO
+    BOT -- reads --> MIGRATORS
+    BOT -- reads --> GRAPH_JSON
 
     FEEDSTOCKS_JSON -- reads--> C --writes--> FEEDSTOCKS_JSON
 
