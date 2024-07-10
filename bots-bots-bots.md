@@ -2,13 +2,14 @@
 
 ```mermaid
 flowchart LR
-    A{bot-bot}
-    A --> B{bot-keepalive} --> A
+    BOT{bot-bot}
+    BOT --> K{bot-keepalive} --> BOT
     C{bot-feedstocks}
     PRS{bot-prs}
-    G{bot-make-graph}
-    I{bot-update-status-page}
+    GRAPH{bot-make-graph}
+    UPDATE_STATUS{bot-update-status-page}
     MIGRATORS{bot-make-migrators}
+    VERSIONS{bot-versions}
 
     PR_JSON(fa:fa-folder pr_json)
     PR_INFO(fa:fa-folder pr_info)
@@ -17,33 +18,34 @@ flowchart LR
     STATUS(fa:fa-folder status)
 
     FEEDSTOCKS_JSON[fa:fa-file all_feedstocks.json]
-    GRAPHS_JSON[fa:fa-file graph.json]
+    GRAPH_JSON[fa:fa-file graph.json]
    
-    A -- writes --> PR_JSON
-    A -- writes --> PR_INFO
-    A -- writes --> VERSION_PR_INFO
+    BOT -- writes --> PR_JSON
+    BOT -- writes --> PR_INFO
+    BOT -- writes --> VERSION_PR_INFO
 
     FEEDSTOCKS_JSON -- reads--> C --writes--> FEEDSTOCKS_JSON
 
-    FEEDSTOCKS_JSON -- reads--> G
+    FEEDSTOCKS_JSON -- reads--> GRAPH
    
-    GRAPHS_JSON -- reads --> PRS -- writes --> PR_JSON
-    GRAPHS_JSON -- reads --> MIGRATORS
-    G -- writes --> GRAPHS_JSON
+    GRAPH_JSON -- reads --> PRS -- writes --> PR_JSON
+    GRAPH_JSON -- reads --> MIGRATORS
+    GRAPH_JSON -- reads --> VERSIONS 
+    GRAPH -- writes --> GRAPH_JSON
     
 
-    G -- writes --> PR_INFO
-    G -- writes --> VERSION_PR_INFO
-    G -- writes --> NODE_ATTRS
+    GRAPH -- writes --> PR_INFO
+    GRAPH -- writes --> VERSION_PR_INFO
+    GRAPH -- writes --> NODE_ATTRS
     
-    I -- writes --> STATUS
-    PRS -- triggers --> I
+    UPDATE_STATUS -- writes --> STATUS
+    PRS -- triggers --> UPDATE_STATUS
 ```
+
+## leftover
 ```mermaid
 flowchart LR
     PYPI{bot-pypi-mapping}
-    
-    VERSIONS{bot-versions}
     RELOCK{bot-relock}
 ```
 
