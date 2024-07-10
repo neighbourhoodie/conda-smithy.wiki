@@ -8,11 +8,12 @@ flowchart LR
     PRS{bot-prs}
     GRAPH{bot-make-graph}
     UPDATE_STATUS{bot-update-status-page}
-    MIGRATORS{bot-make-migrators}
+    MAKE_MIGRATORS{bot-make-migrators}
     VERSIONS{bot-versions}
 
     PR_JSON(fa:fa-folder pr_json)
     PR_INFO(fa:fa-folder pr_info)
+    MIGRATORS(fa:fa-folder migrators)
     NODE_ATTRS(fa:fa-folder node_attrs)
     VERSION_PR_INFO(fa:fa-folder version_pr_info)
     STATUS(fa:fa-folder status)
@@ -31,7 +32,7 @@ flowchart LR
     FEEDSTOCKS_JSON -- reads--> GRAPH
    
     GRAPH_JSON -- reads --> PRS -- writes --> PR_JSON
-    GRAPH_JSON -- reads --> MIGRATORS
+    GRAPH_JSON -- reads --> MAKE_MIGRATORS
     GRAPH_JSON -- reads --> VERSIONS 
     GRAPH -- writes --> GRAPH_JSON
     
