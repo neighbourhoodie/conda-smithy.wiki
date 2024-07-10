@@ -56,11 +56,14 @@ flowchart LR
     FEEDSTOCKS_JSON -- reads--> C --writes--> FEEDSTOCKS_JSON
 
     FEEDSTOCKS_JSON -- reads--> G
+   
+    GRAPHS_JSON -- reads --> E -- writes --> PR_JSON
     G -- writes --> GRAPHS_JSON
+
     G -- writes --> PR_INFO
     G -- writes --> VERSION_PR_INFO
     G -- writes --> NODE_ATTRS
-    E -- writes --> PR_JSON
+    
     I -- writes --> STATUS
     E -- triggers --> I
 ```
